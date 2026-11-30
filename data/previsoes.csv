@@ -372,3 +372,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-11-29T22:00,204.5,120,2026-12-04T22:00,176.5,154.6,215.8,ok
 2026-11-30T03:07,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 502: Bad Gateway; chuva: RuntimeError: chuva prevista indisponível: <urlopen error _ssl.c:1018: The handshake operation timed out>; pre
 2026-11-30T06:06,,,,,,,indisponivel: chuva: RuntimeError: chuva prevista indisponível: <urlopen error _ssl.c:1018: The handshake operation timed out>; previsão: RuntimeError: sem chuva prevista
+2026-11-30T07:06,,,,,,,indisponivel: chuva: RuntimeError: chuva prevista indisponível: <urlopen error _ssl.c:1018: The handshake operation timed out>; previsão: RuntimeError: sem chuva prevista
