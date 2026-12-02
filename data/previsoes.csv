@@ -492,3 +492,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-02T06:00,167.5,96,2026-12-06T06:00,209.1,168.1,242.6,ok
 2026-12-02T06:00,167.5,120,2026-12-07T06:00,215.7,179.0,254.1,ok
 2026-12-02T09:02,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: The read operation timed out
+2026-12-02T11:13,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: The read operation timed out
