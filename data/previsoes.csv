@@ -574,3 +574,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-03T14:00,167.0,72,2026-12-06T14:00,208.9,175.0,228.9,ok
 2026-12-03T14:00,167.0,96,2026-12-07T14:00,203.2,175.5,231.3,ok
 2026-12-03T14:00,167.0,120,2026-12-08T14:00,200.4,167.7,226.7,ok
+2026-12-03T18:02,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 500: Internal Server Error
