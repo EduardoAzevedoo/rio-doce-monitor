@@ -10,14 +10,14 @@
     "56846200": "ok"
   },
   "aviso_dado_velho": true,
-  "relatorio_dia": "2026-12-04",
-  "ultima_execucao": "2026-12-05T06:49:21.467724",
+  "relatorio_dia": "2026-12-05",
+  "ultima_execucao": "2026-12-05T07:02:44.466221",
   "ultima_previsao": "2026-12-05T05:00:00",
-  "ultima_completa": "2026-12-05T06:49:21.467724",
+  "ultima_completa": "2026-12-05T07:02:44.466221",
   "rua": {
     "estado": 0,
     "pico": 0,
     "iminente": false
   },
-  "previsao_falhas": 1
+  "previsao_falhas": 2
 }
