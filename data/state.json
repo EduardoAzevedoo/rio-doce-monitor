@@ -9,15 +9,15 @@
     "56719998": "ok",
     "56846200": "ok"
   },
-  "aviso_dado_velho": false,
+  "aviso_dado_velho": true,
   "relatorio_dia": "2026-12-11",
-  "ultima_execucao": "2026-12-12T00:01:04.809027",
+  "ultima_execucao": "2026-12-12T01:04:50.205404",
   "ultima_previsao": "2026-12-11T23:00:00",
-  "ultima_completa": "2026-12-12T00:01:04.809027",
+  "ultima_completa": "2026-12-12T01:04:50.205404",
   "rua": {
     "estado": 0,
     "pico": 0,
     "iminente": false
   },
-  "previsao_falhas": 0
+  "previsao_falhas": 1
 }
