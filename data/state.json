@@ -1,5 +1,5 @@
 {
-  "ultimo_log": "2026-12-13T16:15:00",
+  "ultimo_log": "2026-12-13T17:15:00",
   "faixa": 0,
   "montante": {
     "56661000": "ok",
@@ -11,13 +11,13 @@
   },
   "aviso_dado_velho": false,
   "relatorio_dia": "2026-12-13",
-  "ultima_execucao": "2026-12-13T17:21:43.495628",
-  "ultima_previsao": "2026-12-13T14:00:00",
-  "ultima_completa": "2026-12-13T16:01:22.732242",
+  "ultima_execucao": "2026-12-13T18:00:55.303271",
+  "ultima_previsao": "2026-12-13T17:00:00",
+  "ultima_completa": "2026-12-13T18:00:55.303271",
   "rua": {
     "estado": 0,
     "pico": 0,
     "iminente": false
   },
-  "previsao_falhas": 1
+  "previsao_falhas": 0
 }
