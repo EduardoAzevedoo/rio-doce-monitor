@@ -1294,3 +1294,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-13T14:00,191.0,72,2026-12-16T14:00,197.2,173.0,212.9,ok
 2026-12-13T14:00,191.0,96,2026-12-17T14:00,189.9,168.4,211.5,ok
 2026-12-13T14:00,191.0,120,2026-12-18T14:00,189.2,166.2,218.0,ok
+2026-12-13T16:01,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: <urlopen error [Errno 101] Network is unreachable>
