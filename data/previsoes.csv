@@ -1436,3 +1436,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-15T16:00,191.0,72,2026-12-18T16:00,202.8,176.8,235.7,ok
 2026-12-15T16:00,191.0,96,2026-12-19T16:00,204.1,173.6,228.3,ok
 2026-12-15T16:00,191.0,120,2026-12-20T16:00,225.9,183.2,246.0,ok
+2026-12-15T18:00,,,,,,,indisponivel: sem leituras de Valadares
