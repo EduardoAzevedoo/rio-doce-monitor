@@ -193,7 +193,7 @@ def coletar(leve=False):
     from concurrent.futures import ThreadPoolExecutor, wait
     postos = [("gv", C.GV)] + [(p["cod"], p) for p in C.MONTANTE]
     ex = ThreadPoolExecutor(max_workers=len(postos))
-    futs = {k: ex.submit(ana.fetch, p["cod"], ini, fim, 2, 45) for k, p in postos}
+    futs = {k: ex.submit(ana.fetch, p["cod"], ini, fim, 2, 70) for k, p in postos}
     wait(list(futs.values()), timeout=150)
     ex.shutdown(wait=False, cancel_futures=True)
     res = {}
@@ -465,7 +465,12 @@ def eventos(a, d, st):
                       f"({m['r']['nivel_cm']:.0f} cm). Onda chega em Valadares em ~{m['p']['lag_h']:.0f}h.")
         sm[cod] = s
     # dado parado
-    velho = (a.get("idade_h") or 99) > C.DADO_VELHO_H
+    idade = a.get("idade_h")
+    if idade is None and st.get("ultimo_log"):
+        # a ANA não respondeu nesta rodada: mede a idade pela última leitura conhecida,
+        # em vez de tratar uma falha isolada como "sem dado há mais de 3h" (falso alarme de 14/12)
+        idade = (a["t"] - dt.datetime.fromisoformat(st["ultimo_log"])).total_seconds() / 3600
+    velho = (idade if idade is not None else 99) > C.DADO_VELHO_H
     if velho and not st.get("aviso_dado_velho"):
         ana_fora = not a["gv"] and all(m["r"] is None for m in a["montante"])
         if ana_fora:

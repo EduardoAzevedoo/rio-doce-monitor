@@ -62,6 +62,20 @@ class TestEntrega(unittest.TestCase):
         self.assertEqual(json.loads(open(C.STATE_PATH).read())["faixa"], 2)
 
 
+class TestDadoVelho(unittest.TestCase):
+    def test_falha_isolada_da_ana_nao_vira_dado_velho(self):
+        t0 = dt.datetime(2026, 12, 14, 14, 1)
+        run.agora = lambda: t0
+        a = run.analisar({"gv": [], "montante": [], "glofas": None, "chuva": None})
+        st = {"ultimo_log": "2026-12-14T12:15:00"}
+        run.eventos(a, {"sgb": None}, st)
+        self.assertFalse(st["aviso_dado_velho"])          # 1h46 sem leitura nova: ainda não é "cego"
+        st = {"ultimo_log": "2026-12-14T10:00:00"}
+        evs = run.eventos(a, {"sgb": None}, st)
+        self.assertTrue(st["aviso_dado_velho"])           # 4h: aí sim
+        self.assertTrue(any("ANA" in e for e in evs))
+
+
 class TestPrevisao(unittest.TestCase):
     def test_modelo_carrega_e_preve(self):
         import pandas as pd
