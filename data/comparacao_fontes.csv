@@ -3,3 +3,7 @@ rodada,n_legado,n_novo,ultima_legado,ultima_novo_ajustada,deslocamento_h,dif_med
 2026-12-16T11:53,,,,,,,,,,TimeoutError: sem resposta em 150 s
 2026-12-16T12:02,334,665,2026-12-16T11:15,2026-12-16T11:15,0,0.0,334,6/6,112.3,
 2026-12-16T13:00,338,665,2026-12-16T12:15,2026-12-16T12:15,0,0.0,338,6/6,10.2,
+2026-12-16T14:01,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-16T17:00:58.002+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
