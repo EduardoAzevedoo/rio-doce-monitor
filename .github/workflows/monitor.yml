@@ -40,6 +40,8 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       HC_PING_URL: ${{ secrets.HC_PING_URL }}
+      ANA_HIDRO_USUARIO: ${{ secrets.ANA_HIDRO_USUARIO }}
+      ANA_HIDRO_SENHA: ${{ secrets.ANA_HIDRO_SENHA }}
       RUA_CM: ${{ vars.RUA_CM }}
     steps:
       - uses: actions/checkout@v4

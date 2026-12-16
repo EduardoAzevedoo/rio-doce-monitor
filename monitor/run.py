@@ -14,6 +14,7 @@ import html
 import json
 import os
 import sys
+import time
 import traceback
 import urllib.parse
 import urllib.request
@@ -184,6 +185,49 @@ def _chuva_diaria(ch, t):
             for c in ch.columns]
 
 
+def comparar_fontes(legado, novo, agora_, duracao_s):
+    """Compara a telemetria legada com a HidroWebService para Valadares e os postos.
+
+    Procura o deslocamento de horas (−5 a +5) que melhor alinha as duas séries de Valadares —
+    detecta diferença de fuso (UTC × Brasília)."""
+    def ult(serie):
+        v = [r for r in serie if r["nivel_cm"] is not None]
+        return v[-1]["t"] if v else None
+    a = {r["t"]: r["nivel_cm"] for r in legado.get("gv", []) if r["nivel_cm"] is not None}
+    b_lista = novo.get(C.GV["cod"], [])
+    melhor = None
+    for h in range(-5, 6):
+        b = {r["t"] + dt.timedelta(hours=h): r["nivel_cm"] for r in b_lista if r["nivel_cm"] is not None}
+        comuns = [k for k in a if k in b]
+        if len(comuns) >= 8:
+            dif = sum(abs(a[k] - b[k]) for k in comuns) / len(comuns)
+            if melhor is None or dif < melhor[1]:
+                melhor = (h, dif, len(comuns))
+    ul, un = ult(legado.get("gv", [])), ult(b_lista)
+    off = melhor[0] if melhor else 0
+    postos_ok = sum(1 for p in C.MONTANTE if any(r["nivel_cm"] is not None for r in novo.get(p["cod"], [])))
+    return {
+        "n_legado": len(a), "n_novo": sum(1 for r in b_lista if r["nivel_cm"] is not None),
+        "ultima_legado": ul.isoformat(timespec="minutes") if ul else "",
+        "ultima_novo_ajustada": (un + dt.timedelta(hours=off)).isoformat(timespec="minutes") if un else "",
+        "deslocamento_h": off if melhor else "", "dif_media_cm": round(melhor[1], 2) if melhor else "",
+        "pontos_comuns": melhor[2] if melhor else 0, "postos_montante_novo": f"{postos_ok}/{len(C.MONTANTE)}",
+        "duracao_novo_s": round(duracao_s, 1), "erro": "",
+    }
+
+
+def registrar_comparacao(cmp_, t):
+    caminho = os.path.join(os.path.dirname(C.LOG_CSV), "comparacao_fontes.csv")
+    campos = ["rodada", "n_legado", "n_novo", "ultima_legado", "ultima_novo_ajustada", "deslocamento_h",
+              "dif_media_cm", "pontos_comuns", "postos_montante_novo", "duracao_novo_s", "erro"]
+    novo = not os.path.exists(caminho)
+    with open(caminho, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+        if novo:
+            w.writeheader()
+        w.writerow({"rodada": t.isoformat(timespec="minutes"), **cmp_})
+
+
 def coletar(leve=False):
     t = agora()
     ini, fim = (t - dt.timedelta(days=3)).date(), t.date()
@@ -194,7 +238,13 @@ def coletar(leve=False):
     postos = [("gv", C.GV)] + [(p["cod"], p) for p in C.MONTANTE]
     ex = ThreadPoolExecutor(max_workers=len(postos))
     futs = {k: ex.submit(ana.fetch, p["cod"], ini, fim, 2, 70) for k, p in postos}
-    wait(list(futs.values()), timeout=150)
+    from . import hidrows
+    fut_hws = None
+    if hidrows.credenciais():
+        # Fase de comparação: a API nova é consultada em paralelo, mas os alertas ainda usam a legada.
+        t0_hws = time.time()
+        fut_hws = ex.submit(hidrows.fetch_varias, [p["cod"] for _, p in postos], fim, "DIAS_7")
+    wait(list(futs.values()) + ([fut_hws] if fut_hws else []), timeout=150)
     ex.shutdown(wait=False, cancel_futures=True)
     res = {}
     for k, p in postos:
@@ -210,6 +260,14 @@ def coletar(leve=False):
             res[k] = f.result()
     dados["gv"] = res["gv"]
     dados["montante"] = [(p, res[p["cod"]]) for p in C.MONTANTE]
+    if fut_hws is not None:
+        try:
+            if not fut_hws.done():
+                raise TimeoutError("sem resposta em 150 s")
+            hws = fut_hws.result()
+            dados["comparacao"] = comparar_fontes(res, hws, t, time.time() - t0_hws)
+        except Exception as e:
+            dados["comparacao"] = {"erro": f"{type(e).__name__}: {e}"[:300]}
     chuva_h = None
     if leve:
         dados.update({"chuva": None, "glofas": None, "previsao": None})
@@ -542,6 +600,8 @@ def main(argv=None):
         d = coletar(leve=args.leve)
         a = analisar(d)
         # registros (independem de o Telegram funcionar)
+        if not args.dry_run and d.get("comparacao"):
+            registrar_comparacao(d["comparacao"], a["t"])
         if not args.dry_run:
             anexar_log(d["gv"], st.get("ultimo_log"))
             if a["gv"]:
