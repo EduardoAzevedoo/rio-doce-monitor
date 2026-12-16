@@ -1453,3 +1453,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-15T22:00,202.0,72,2026-12-18T22:00,215.8,187.4,238.0,ok
 2026-12-15T22:00,202.0,96,2026-12-19T22:00,223.9,191.8,252.2,ok
 2026-12-15T22:00,202.0,120,2026-12-20T22:00,226.8,192.0,264.6,ok
+2026-12-16T03:01,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 502: Bad Gateway
