@@ -34,3 +34,13 @@ The server didn't respond in time.
 2026-12-17T04:00,302,665,2026-12-17T03:15,2026-12-17T03:15,0,0.0,302,6/6,8.6,
 2026-12-17T05:00,306,665,2026-12-17T04:15,2026-12-17T04:15,0,0.0,306,6/6,15.4,
 2026-12-17T06:01,310,665,2026-12-17T05:15,2026-12-17T05:15,0,0.0,310,6/6,19.6,
+2026-12-17T07:02,,,,,,,,,,"ErroHidroWS: HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+
+    <style type=""text/css"">
+      body {
+        font-family: ""Helvetica Neue"", Helvetica, Arial, sans-serif;
+        line-height: 1.66666667;
+        font-size: 16px;
+        co"
