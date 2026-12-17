@@ -1518,3 +1518,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-16T20:00,206.0,72,2026-12-19T20:00,231.0,196.4,259.8,ok
 2026-12-16T20:00,206.0,96,2026-12-20T20:00,223.4,192.6,269.9,ok
 2026-12-16T20:00,206.0,120,2026-12-21T20:00,215.6,188.9,246.0,ok
+2026-12-17T00:03,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 504: Gateway Time-out
