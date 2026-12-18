@@ -1637,3 +1637,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-18T06:00,195.0,96,2026-12-22T06:00,205.0,174.5,238.3,ok
 2026-12-18T06:00,195.0,120,2026-12-23T06:00,200.7,165.1,229.9,ok
 2026-12-18T09:01,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: <urlopen error [Errno 101] Network is unreachable>
+2026-12-18T11:28,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 504: Gateway Time-out
