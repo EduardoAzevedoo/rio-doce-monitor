@@ -121,3 +121,13 @@ The server didn't respond in time.
 The server didn't respond in time.
 </body></html>
 "
+2026-12-19T01:02,,,,,,,,,,"ErroHidroWS: HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+
+    <style type=""text/css"">
+      body {
+        font-family: ""Helvetica Neue"", Helvetica, Arial, sans-serif;
+        line-height: 1.66666667;
+        font-size: 16px;
+        co"
