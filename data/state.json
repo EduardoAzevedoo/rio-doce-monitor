@@ -1,5 +1,5 @@
 {
-  "ultimo_log": "2026-12-20T16:15:00",
+  "ultimo_log": "2026-12-20T17:15:00",
   "faixa": 0,
   "montante": {
     "56661000": "ok",
@@ -11,9 +11,9 @@
   },
   "aviso_dado_velho": false,
   "relatorio_dia": "2026-12-20",
-  "ultima_execucao": "2026-12-20T17:01:05.760437",
-  "ultima_previsao": "2026-12-20T15:00:00",
-  "ultima_completa": "2026-12-20T15:49:36.111513",
+  "ultima_execucao": "2026-12-20T18:01:08.144996",
+  "ultima_previsao": "2026-12-20T17:00:00",
+  "ultima_completa": "2026-12-20T18:01:08.144996",
   "rua": {
     "estado": 0,
     "pico": 0,
