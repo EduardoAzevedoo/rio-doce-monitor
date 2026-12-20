@@ -169,3 +169,7 @@ The server didn't respond in time.
 2026-12-19T21:00,370,669,2026-12-19T20:15,2026-12-19T20:15,0,0.0,370,6/6,12.2,
 2026-12-19T22:00,374,669,2026-12-19T21:15,2026-12-19T21:15,0,0.0,374,6/6,13.2,
 2026-12-19T22:25,374,668,2026-12-19T21:15,2026-12-19T21:15,0,0.0,374,6/6,6.1,
+2026-12-19T23:01,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-20T02:01:01.136+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
