@@ -179,3 +179,4 @@ The server didn't respond in time.
 The server didn't respond in time.
 </body></html>
  | HTTP 400: {""timestamp"":""2026-12-20T05:01:38.159+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
+2026-12-20T03:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
