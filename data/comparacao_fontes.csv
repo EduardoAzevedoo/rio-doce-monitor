@@ -180,3 +180,7 @@ The server didn't respond in time.
 </body></html>
  | HTTP 400: {""timestamp"":""2026-12-20T05:01:38.159+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
 2026-12-20T03:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+2026-12-20T04:01,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-20T07:01:37.601+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
