@@ -194,3 +194,4 @@ The server didn't respond in time.
 The server didn't respond in time.
 </body></html>
  | HTTP 401: {""timestamp"":""2026-12-20T13:01:08.912+00:00"",""status"":401,""error"":""Unauthorized"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
+2026-12-20T10:46,330,670,2026-12-20T10:15,2026-12-20T10:15,0,0.0,330,6/6,10.0,
