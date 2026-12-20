@@ -186,3 +186,4 @@ The server didn't respond in time.
  | HTTP 400: {""timestamp"":""2026-12-20T07:01:37.601+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
 2026-12-20T04:06,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-20T05:00,306,669,2026-12-20T04:15,2026-12-20T04:15,0,0.0,306,6/6,8.3,
+2026-12-20T06:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
