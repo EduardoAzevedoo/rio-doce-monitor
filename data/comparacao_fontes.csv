@@ -219,3 +219,4 @@ The server didn't respond in time.
 </body></html>
  | HTTP 400: {""timestamp"":""2026-12-20T20:01:01.504+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
 2026-12-20T18:01,358,669,2026-12-20T17:15,2026-12-20T17:15,0,0.0,358,6/6,17.4,
+2026-12-20T19:00,362,669,2026-12-20T18:15,2026-12-20T18:15,0,0.0,362,6/6,15.1,
