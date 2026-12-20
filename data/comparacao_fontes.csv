@@ -210,3 +210,7 @@ The server didn't respond in time.
  | HTTP 400: {""timestamp"":""2026-12-20T17:01:05.801+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
 2026-12-20T15:03,,,,,,,,,,"ErroHidroWS: HTTP 429: {""timestamp"":""2026-12-20T18:02:55.565+00:00"",""status"":429,""error"":""Too Many Requests"",""path"":""/hidrowebservice/EstacoesTelemetricas/OAUth/v1""}"
 2026-12-20T15:49,350,670,2026-12-20T15:15,2026-12-20T15:15,0,0.0,350,6/6,4.5,
+2026-12-20T16:01,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-20T19:01:04.993+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
