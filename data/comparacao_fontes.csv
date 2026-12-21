@@ -240,3 +240,13 @@ The server didn't respond in time.
 2026-12-21T05:03,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T06:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T06:42,314,671,2026-12-21T06:15,2026-12-21T06:15,0,0.0,314,6/6,18.3,
+2026-12-21T07:01,,,,,,,,,,"ErroHidroWS: HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+
+    <style type=""text/css"">
+      body {
+        font-family: ""Helvetica Neue"", Helvetica, Arial, sans-serif;
+        line-height: 1.66666667;
+        font-size: 16px;
+        co"
