@@ -253,3 +253,7 @@ The server didn't respond in time.
 2026-12-21T08:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T09:03,,,,,,,,,,TimeoutError: sem resposta em 150 s
 2026-12-21T10:00,326,669,2026-12-21T09:15,2026-12-21T09:15,0,0.0,326,6/6,10.4,
+2026-12-21T11:03,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+"
