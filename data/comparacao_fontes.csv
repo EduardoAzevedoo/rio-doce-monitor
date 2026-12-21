@@ -259,3 +259,4 @@ The server didn't respond in time.
 "
 2026-12-21T12:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T13:00,338,669,2026-12-21T12:15,2026-12-21T12:15,0,0.0,338,6/6,8.4,
+2026-12-21T14:00,,,,,,,,,,"ErroHidroWS: HTTP 401: {""timestamp"":""2026-12-21T17:00:41.015+00:00"",""status"":401,""error"":""Unauthorized"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""} | HTTP 401: {""timestamp"":""2026-12-21T17:00:43.309+00:00"",""status"":401,""error"":""Unauthorized"",""path"":""/hidrowe"
