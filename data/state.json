@@ -11,13 +11,13 @@
   },
   "aviso_dado_velho": false,
   "relatorio_dia": "2026-12-21",
-  "ultima_execucao": "2026-12-21T11:03:50.864565",
+  "ultima_execucao": "2026-12-21T12:01:22.787939",
   "ultima_previsao": "2026-12-21T10:00:00",
-  "ultima_completa": "2026-12-21T11:03:50.864565",
+  "ultima_completa": "2026-12-21T12:01:22.787939",
   "rua": {
     "estado": 0,
     "pico": 0,
     "iminente": false
   },
-  "previsao_falhas": 0
+  "previsao_falhas": 1
 }
