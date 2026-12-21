@@ -261,3 +261,4 @@ The server didn't respond in time.
 2026-12-21T13:00,338,669,2026-12-21T12:15,2026-12-21T12:15,0,0.0,338,6/6,8.4,
 2026-12-21T14:00,,,,,,,,,,"ErroHidroWS: HTTP 401: {""timestamp"":""2026-12-21T17:00:41.015+00:00"",""status"":401,""error"":""Unauthorized"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""} | HTTP 401: {""timestamp"":""2026-12-21T17:00:43.309+00:00"",""status"":401,""error"":""Unauthorized"",""path"":""/hidrowe"
 2026-12-21T15:01,346,669,2026-12-21T14:15,2026-12-21T14:15,0,0.0,346,6/6,11.5,
+2026-12-21T16:00,350,669,2026-12-21T15:15,2026-12-21T15:15,0,0.0,350,6/6,11.9,
