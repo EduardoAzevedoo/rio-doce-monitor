@@ -266,3 +266,7 @@ The server didn't respond in time.
 2026-12-21T17:03,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T18:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T19:00,362,669,2026-12-21T18:15,2026-12-21T18:15,0,0.0,362,6/6,8.8,
+2026-12-21T20:01,,,,,,,,,,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-21T23:01:16.300+00:00"",""status"":400,""error"":""Bad Request"",""path"":""/hidrowebservice/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2""}"
