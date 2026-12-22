@@ -51,6 +51,13 @@ SUBBACIAS_CHUVA = [
     {"nome": "Valadares (local)", "lat": -18.88, "lon": -41.95},
 ]
 
+# Aviso de onda rio acima (calibrado no histórico 2019–2026: ~13 avisos/temporada,
+# 76 de 103 vieram antes de Valadares chegar a 341 cm nas 48h seguintes)
+ONDA_CM_6H = 40          # subida mínima num posto a montante em 6h
+ONDA_GV_MIN = 280        # só avisa se Valadares já estiver nesse nível ou acima
+ONDA_PAUSA_H = 12        # intervalo mínimo entre avisos do mesmo posto
+HORIZONTE_MAX_BOLETIM = 72  # 96–120h foram piores que persistência em operação (dez/2026)
+
 # Gatilhos de alerta
 SUBIDA_RAPIDA_CM_H = 5.0      # média em 3h; p99 histórico acima de 250 cm é ~7,9 cm/h
 NIVEL_MIN_SUBIDA = 250        # só alarma subida rápida a partir deste nível

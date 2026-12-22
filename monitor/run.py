@@ -446,10 +446,10 @@ def bloco_previsao(a):
         return "<b>Previsão</b>: indisponível nesta rodada (ver fontes com falha)."
     s = [f"<b>Previsão do nível em Valadares</b> (modelo validado; faixa = 80% de chance):"]
     for p in pv["prev"]:
-        if p["H"] not in (12, 24, 48, 72, 96, 120):
+        if p["H"] not in (12, 24, 48, 72) or p["H"] > C.HORIZONTE_MAX_BOLETIM:
             continue
         v = p["valido"]
-        conf = "" if p["H"] <= 72 else " <i>(baixa confiança)</i>"
+        conf = ""
         rua = ""
         if C.RUA_CM and p["alto"] >= C.RUA_CM:
             rua = f" → rua: até ~{lamina_rua(p['alto']):.0f} cm" if p["p50"] < C.RUA_CM else \
@@ -522,6 +522,24 @@ def eventos(a, d, st):
             ev.append(f"🌊 {m['p']['nome']} passou da cota de {'inundação' if s == 'inundacao' else 'alerta'} "
                       f"({m['r']['nivel_cm']:.0f} cm). Onda chega em Valadares em ~{m['p']['lag_h']:.0f}h.")
         sm[cod] = s
+    # onda rio acima com Valadares já alto (antes só havia aviso quando o posto passava da cota dele)
+    on = st.setdefault("onda", {})
+    gv_nivel = a["gv"]["nivel_cm"] if a["gv"] else None
+    for m in a["montante"]:
+        p, r = m["p"], m["r"]
+        if not r or p["cod"] == "56846200" or m.get("status", "ok") != "ok":
+            continue  # Baguari: 2,5h de antecedência, coberto pela subida rápida; acima da cota: aviso próprio
+        if (m.get("idade_h") or 99) > 6 or (m.get("var6") or 0) < C.ONDA_CM_6H:
+            continue
+        if gv_nivel is None or gv_nivel < C.ONDA_GV_MIN:
+            continue
+        ult = on.get(p["cod"])
+        if ult and (a["t"] - dt.datetime.fromisoformat(ult)).total_seconds() < C.ONDA_PAUSA_H * 3600:
+            continue
+        ev.append(f"🌊 <b>Onda rio acima:</b> {p['nome']} subiu {m['var6']:.0f} cm em 6h (agora {r['nivel_cm']:.0f} cm) "
+                  f"com Valadares já em {gv_nivel:.0f} cm. Chega a Valadares em ~{p['lag_h']:.0f}h. "
+                  f"No histórico, 3 em cada 4 avisos assim vieram antes de a água chegar à sua rua.")
+        on[p["cod"]] = a["t"].isoformat()
     # dado parado
     idade = a.get("idade_h")
     if idade is None and st.get("ultimo_log"):

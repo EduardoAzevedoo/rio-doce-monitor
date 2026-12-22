@@ -76,6 +76,28 @@ class TestDadoVelho(unittest.TestCase):
         self.assertTrue(any("ANA" in e for e in evs))
 
 
+class TestOnda(unittest.TestCase):
+    def _a(self, gv, var6):
+        from monitor import config as C
+        t0 = dt.datetime(2026, 1, 20, 12)
+        run.agora = lambda: t0
+        p = C.MONTANTE[3]  # Naque Velho
+        return {"t": t0, "gv": {"t": t0, "nivel_cm": gv}, "faixa": 1, "idade_h": 0.5, "previsao": None,
+                "montante": [{"p": p, "r": {"t": t0, "nivel_cm": 400}, "var6": var6, "idade_h": 0.5, "status": "ok"}]}
+
+    def test_onda_com_rio_alto_avisa_uma_vez(self):
+        st = {"faixa": 2}
+        e1 = run.eventos(self._a(300, 45), {"sgb": None}, st)
+        e2 = run.eventos(self._a(300, 50), {"sgb": None}, st)
+        self.assertTrue(any("Onda rio acima" in e for e in e1))
+        self.assertFalse(any("Onda rio acima" in e for e in e2))   # pausa de 12h
+
+    def test_onda_com_rio_baixo_nao_avisa(self):
+        st = {"faixa": 0}
+        e = run.eventos(self._a(215, 75), {"sgb": None}, st)       # caso de 21–22/12/2026
+        self.assertFalse(any("Onda rio acima" in x for x in e))
+
+
 class TestPrevisao(unittest.TestCase):
     def test_modelo_carrega_e_preve(self):
         import pandas as pd
