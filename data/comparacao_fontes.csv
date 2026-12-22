@@ -274,3 +274,4 @@ The server didn't respond in time.
 2026-12-21T22:00,374,669,2026-12-21T21:15,2026-12-21T21:15,0,0.0,374,6/6,7.0,
 2026-12-21T23:01,,,,,,,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 2026-12-21T23:24,378,668,2026-12-21T22:15,2026-12-21T22:15,0,0.0,378,6/6,9.3,
+2026-12-22T00:03,,,,,,,,,,TimeoutError: sem resposta em 150 s
