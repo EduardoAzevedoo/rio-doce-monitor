@@ -28,7 +28,23 @@ def credenciais():
     return (u, s) if u and s else None
 
 
+def _so_ipv4():
+    """Força IPv4: nas máquinas do GitHub, www.ana.gov.br resolve também para IPv6 e a rota
+    não existe ('Network is unreachable' em 23 rodadas de 16–22/12)."""
+    import socket
+    orig = socket.getaddrinfo
+    if getattr(orig, "_ipv4", False):
+        return
+    def gai(host, *a, **k):
+        res = orig(host, *a, **k)
+        v4 = [r for r in res if r[0] == socket.AF_INET]
+        return v4 or res
+    gai._ipv4 = True
+    socket.getaddrinfo = gai
+
+
 def _get(url, headers, timeout):
+    _so_ipv4()
     req = urllib.request.Request(url, headers={**UA, **headers})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
