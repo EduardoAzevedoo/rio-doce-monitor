@@ -1930,3 +1930,7 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-23T14:00,206.0,96,2026-12-27T14:00,163.0,145.0,195.9,ok
 2026-12-23T14:00,206.0,120,2026-12-28T14:00,154.6,143.9,188.6,ok
 2026-12-23T17:02,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: <urlopen error [Errno 101] Network is unreachable>; API nova: URLError: <urlopen error [Errno 111] Connection refused>
+2026-12-23T18:03,,,,,,,"indisponivel: ANA Valadares: sem resposta em 110 s; API nova: ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+"
