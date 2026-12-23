@@ -6,3 +6,4 @@ rodada,legado_ok,postos,legado_falhou,novo_motivo,novo_ok,cobertos_novo,cegos,du
 2026-12-23T13:01,0,7,"gv,56661000,56110005,56696000,56825000,56719998,56846200",reserva,0,,"gv,56661000,56110005,56696000,56825000,56719998,56846200",45.8,0.3,URLError: <urlopen error [Errno 111] Connection refused>
 2026-12-23T14:00,7,7,,,,,,3.9,,
 2026-12-23T15:00,7,7,,,,,,4.5,,
+2026-12-23T15:13,7,7,,,,,,67.2,,
