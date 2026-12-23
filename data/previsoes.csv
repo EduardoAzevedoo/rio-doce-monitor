@@ -1920,3 +1920,4 @@ emitida,nivel_atual_cm,horizonte_h,valido_para,p50_cm,baixo_cm,alto_cm,status
 2026-12-23T11:00,207.0,72,2026-12-26T11:00,171.0,163.7,200.4,ok
 2026-12-23T11:00,207.0,96,2026-12-27T11:00,162.7,149.3,197.3,ok
 2026-12-23T11:00,207.0,120,2026-12-28T11:00,153.5,143.6,188.4,ok
+2026-12-23T13:01,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: <urlopen error [Errno 101] Network is unreachable>; API nova: URLError: <urlopen error [Errno 111] Connection refused>
