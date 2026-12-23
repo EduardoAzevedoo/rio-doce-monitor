@@ -116,5 +116,69 @@ class TestPrevisao(unittest.TestCase):
             self.assertLess(abs(p["p50"] - 250), 60)   # sem chuva e rio estável: não inventa cheia
 
 
+class TestColetaReserva(unittest.TestCase):
+    """Teste de 23/12: legada com 3 conexões; API nova só cobre o que faltou."""
+    T = dt.datetime(2026, 12, 23, 10, 0)
+    INI, FIM = dt.date(2026, 12, 20), dt.date(2026, 12, 23)
+
+    def serie(self, v=200):
+        return [{"t": self.T - dt.timedelta(hours=h), "nivel_cm": v, "vazao_m3s": None, "chuva_mm": None}
+                for h in range(12, -1, -1)]
+
+    def test_paralelo_limitado(self):
+        import threading, time as tm
+        from monitor import config as C
+        ativos, pico, trava = [0], [0], threading.Lock()
+        def leg(cod):
+            with trava:
+                ativos[0] += 1; pico[0] = max(pico[0], ativos[0])
+            tm.sleep(0.05)
+            with trava:
+                ativos[0] -= 1
+            return self.serie()
+        res, falhas, info, _ = run.coletar_niveis(self.T, self.INI, self.FIM, leg, lambda c: {}, False)
+        self.assertLessEqual(pico[0], C.LEGADO_PARALELO)
+        self.assertEqual(falhas, [])
+        self.assertEqual(info["novo_motivo"], "")    # 10h: não é hora de comparação, nova não consultada
+
+    def test_nova_cobre_valadares(self):
+        from monitor import config as C
+        chamados = []
+        def leg(cod):
+            if cod == C.GV["cod"]:
+                raise RuntimeError("HTTP 504")
+            return self.serie()
+        def nova(cods):
+            chamados.append(cods)
+            return {C.GV["cod"]: self.serie(215)}
+        res, falhas, info, _ = run.coletar_niveis(self.T, self.INI, self.FIM, leg, nova, True)
+        self.assertEqual(chamados, [[C.GV["cod"]]])      # só o posto que faltou
+        self.assertEqual(res["gv"][-1]["nivel_cm"], 215)
+        self.assertEqual(falhas, [])
+        self.assertEqual(info["cobertos_novo"], "gv")
+        self.assertEqual(info["cegos"], "")
+
+    def test_as_duas_falham(self):
+        def leg(cod):
+            raise RuntimeError("HTTP 504")
+        def nova(cods):
+            raise RuntimeError("HTTP 503")
+        res, falhas, info, _ = run.coletar_niveis(self.T, self.INI, self.FIM, leg, nova, True)
+        self.assertTrue(any("Valadares" in f and "API nova" in f for f in falhas))
+        self.assertIn("gv", info["cegos"])
+
+    def test_comparacao_a_cada_6h(self):
+        from monitor import config as C
+        t = dt.datetime(2026, 12, 23, 12, 0)
+        chamados = []
+        def nova(cods):
+            chamados.append(cods)
+            return {c: self.serie() for c in cods}
+        _, _, info, cmp_ = run.coletar_niveis(t, self.INI, self.FIM, lambda c: self.serie(), nova, True)
+        self.assertEqual(info["novo_motivo"], "comparacao")
+        self.assertEqual(len(chamados[0]), 1 + len(C.MONTANTE))
+        self.assertEqual(cmp_["dif_media_cm"], 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()

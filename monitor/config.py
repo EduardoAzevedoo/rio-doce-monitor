@@ -66,3 +66,8 @@ HORA_RELATORIO = 7            # relatório diário (hora local)
 
 STATE_PATH = os.environ.get("STATE_PATH", "data/state.json")
 LOG_CSV = os.environ.get("LOG_CSV", "data/leituras_gv.csv")
+
+# Coleta (teste de 23/12): menos carga na ANA e API nova como reserva por posto.
+LEGADO_PARALELO = 3        # conexões simultâneas com a telemetria legada (antes: 7)
+LEGADO_PRAZO_S = 110       # prazo total da legada antes de recorrer à API nova
+COMPARACAO_A_CADA_H = 6    # com a legada completa, consulta a nova depois, a cada 6 h, para medir concordância

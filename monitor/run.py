@@ -228,46 +228,106 @@ def registrar_comparacao(cmp_, t):
         w.writerow({"rodada": t.isoformat(timespec="minutes"), **cmp_})
 
 
+def _tem_dado(serie):
+    return any(r.get("nivel_cm") is not None for r in serie or [])
+
+
+def coletar_niveis(t, ini, fim, legado_fetch=None, novo_fetch=None, credencial=None):
+    """Níveis de Valadares e dos postos, com a API nova como reserva por posto.
+
+    Teste de 23/12 (ver docs): desde 16/12 cada rodada abria 8 conexões simultâneas com a ANA
+    (7 legada + 1 nova) e a falha da legada subiu de ~18% para 43–58%, com um HTTP 429. Agora:
+      1. legada com no máximo C.LEGADO_PARALELO conexões e prazo C.LEGADO_PRAZO_S;
+      2. a nova só é consultada para os postos que a legada não trouxe (uma chamada, até 10 postos);
+      3. a cada C.COMPARACAO_A_CADA_H horas, se a legada respondeu toda, a nova é consultada depois
+         (não ao mesmo tempo) só para seguir medindo a concordância.
+    Retorna (res, falhas, info, comparacao)."""
+    from concurrent.futures import ThreadPoolExecutor, wait
+    from . import hidrows
+    legado_fetch = legado_fetch or (lambda cod: ana.fetch(cod, ini, fim, 2, 70))
+    novo_fetch = novo_fetch or (lambda cods: hidrows.fetch_varias(cods, fim, "DIAS_7"))
+    tem_cred = hidrows.credenciais() if credencial is None else credencial
+    postos = [("gv", C.GV)] + [(p["cod"], p) for p in C.MONTANTE]
+    nome = {k: ("Valadares" if k == "gv" else p["nome"]) for k, p in postos}
+    t0 = time.time()
+    ex = ThreadPoolExecutor(max_workers=C.LEGADO_PARALELO)
+    futs = {k: ex.submit(legado_fetch, p["cod"]) for k, p in postos}   # Valadares primeiro na fila
+    wait(list(futs.values()), timeout=C.LEGADO_PRAZO_S)
+    ex.shutdown(wait=False, cancel_futures=True)
+    dur_leg = time.time() - t0
+    res, erro_leg = {}, {}
+    for k, _ in postos:
+        f = futs[k]
+        if not f.done() or f.cancelled():
+            erro_leg[k] = f"sem resposta em {C.LEGADO_PRAZO_S} s"
+        elif f.exception():
+            erro_leg[k] = str(f.exception())
+        res[k] = f.result() if k not in erro_leg else []
+        if k not in erro_leg and not _tem_dado(res[k]):
+            erro_leg[k] = "sem leituras"
+    faltam = [k for k, _ in postos if k in erro_leg]
+    comparar = (not faltam and t.hour % C.COMPARACAO_A_CADA_H == 0)
+    info = {"legado_ok": len(postos) - len(faltam), "postos": len(postos),
+            "legado_falhou": ",".join(faltam), "novo_motivo": "", "novo_ok": "",
+            "cobertos_novo": "", "cegos": "", "dur_legado_s": round(dur_leg, 1),
+            "dur_novo_s": "", "erro_novo": ""}
+    cmp_, hws = None, None
+    if tem_cred and (faltam or comparar):
+        info["novo_motivo"] = "reserva" if faltam else "comparacao"
+        cod_de = {k: p["cod"] for k, p in postos}
+        alvo = [cod_de[k] for k in faltam] if faltam else [p["cod"] for _, p in postos]
+        t1 = time.time()
+        try:
+            hws = novo_fetch(alvo)
+            info["novo_ok"] = 1
+        except Exception as e:
+            info["novo_ok"] = 0
+            info["erro_novo"] = f"{type(e).__name__}: {e}"[:200]
+        info["dur_novo_s"] = round(time.time() - t1, 1)
+        if hws is not None:
+            corte = dt.datetime.combine(ini, dt.time())
+            cobertos = []
+            for k in faltam:
+                serie = [r for r in hws.get(cod_de[k], []) if r["t"] >= corte]
+                if _tem_dado(serie):
+                    res[k] = serie
+                    cobertos.append(k)
+            info["cobertos_novo"] = ",".join(cobertos)
+            if comparar:
+                cmp_ = comparar_fontes(res, hws, t, info["dur_novo_s"])
+    falhas = []
+    for k in faltam:
+        if _tem_dado(res[k]):
+            continue
+        extra = f"; API nova: {info['erro_novo']}" if info["erro_novo"] else ""
+        falhas.append(f"ANA {nome[k]}: {erro_leg[k]}{extra}"[:300])
+    info["cegos"] = ",".join(k for k in faltam if not _tem_dado(res[k]))
+    return res, falhas, info, cmp_
+
+
+def registrar_fontes(info, t):
+    caminho = os.path.join(os.path.dirname(C.LOG_CSV), "fontes.csv")
+    campos = ["rodada", "legado_ok", "postos", "legado_falhou", "novo_motivo", "novo_ok",
+              "cobertos_novo", "cegos", "dur_legado_s", "dur_novo_s", "erro_novo"]
+    novo = not os.path.exists(caminho)
+    with open(caminho, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+        if novo:
+            w.writeheader()
+        w.writerow({"rodada": t.isoformat(timespec="minutes"), **info})
+
+
 def coletar(leve=False):
     t = agora()
     ini, fim = (t - dt.timedelta(days=3)).date(), t.date()
     falhas, dados = [], {}
-    # Todos os postos em paralelo, com tempo limitado: com a ANA lenta, a coleta sequencial
-    # (7 postos × 3 tentativas × 120 s) estourava o limite do job (rodada de 25/11 11h).
-    from concurrent.futures import ThreadPoolExecutor, wait
-    postos = [("gv", C.GV)] + [(p["cod"], p) for p in C.MONTANTE]
-    ex = ThreadPoolExecutor(max_workers=len(postos))
-    futs = {k: ex.submit(ana.fetch, p["cod"], ini, fim, 2, 70) for k, p in postos}
-    from . import hidrows
-    fut_hws = None
-    if hidrows.credenciais():
-        # Fase de comparação: a API nova é consultada em paralelo, mas os alertas ainda usam a legada.
-        t0_hws = time.time()
-        fut_hws = ex.submit(hidrows.fetch_varias, [p["cod"] for _, p in postos], fim, "DIAS_7")
-    wait(list(futs.values()) + ([fut_hws] if fut_hws else []), timeout=150)
-    ex.shutdown(wait=False, cancel_futures=True)
-    res = {}
-    for k, p in postos:
-        f = futs[k]
-        nome = "Valadares" if k == "gv" else p["nome"]
-        if not f.done():
-            falhas.append(f"ANA {nome}: sem resposta em 150 s")
-            res[k] = []
-        elif f.exception():
-            falhas.append(f"ANA {nome}: {f.exception()}")
-            res[k] = []
-        else:
-            res[k] = f.result()
+    res, falhas_niv, info, cmp_ = coletar_niveis(t, ini, fim)
+    falhas += falhas_niv
     dados["gv"] = res["gv"]
     dados["montante"] = [(p, res[p["cod"]]) for p in C.MONTANTE]
-    if fut_hws is not None:
-        try:
-            if not fut_hws.done():
-                raise TimeoutError("sem resposta em 150 s")
-            hws = fut_hws.result()
-            dados["comparacao"] = comparar_fontes(res, hws, t, time.time() - t0_hws)
-        except Exception as e:
-            dados["comparacao"] = {"erro": f"{type(e).__name__}: {e}"[:300]}
+    dados["fontes"] = info
+    if cmp_ is not None:
+        dados["comparacao"] = cmp_
     chuva_h = None
     if leve:
         dados.update({"chuva": None, "glofas": None, "previsao": None})
@@ -620,6 +680,8 @@ def main(argv=None):
         # registros (independem de o Telegram funcionar)
         if not args.dry_run and d.get("comparacao"):
             registrar_comparacao(d["comparacao"], a["t"])
+        if not args.dry_run and d.get("fontes"):
+            registrar_fontes(d["fontes"], a["t"])
         if not args.dry_run:
             anexar_log(d["gv"], st.get("ultimo_log"))
             if a["gv"]:
