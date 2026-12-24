@@ -1968,3 +1968,7 @@ The server didn't respond in tim"
 2026-12-24T05:00,190.0,72,2026-12-27T05:00,162.5,149.5,182.7,ok
 2026-12-24T05:00,190.0,96,2026-12-28T05:00,151.8,143.3,180.0,ok
 2026-12-24T05:00,190.0,120,2026-12-29T05:00,149.3,130.7,175.8,ok
+2026-12-24T07:03,,,,,,,"indisponivel: ANA Valadares: sem resposta em 110 s; API nova: ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-24"
