@@ -2012,3 +2012,4 @@ The server didn't respond in time.
 2026-12-24T11:00,174.5,72,2026-12-27T11:00,153.7,141.5,172.2,ok
 2026-12-24T11:00,174.5,96,2026-12-28T11:00,144.8,133.6,171.3,ok
 2026-12-24T11:00,174.5,120,2026-12-29T11:00,142.4,125.9,167.9,ok
+2026-12-24T15:02,,,,,,,indisponivel: chuva: RuntimeError: chuva prevista indisponível: HTTP Error 429: Too Many Requests; previsão: RuntimeError: sem chuva prevista
