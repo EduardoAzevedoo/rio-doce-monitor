@@ -1950,3 +1950,5 @@ The server didn't respond in time.
 2026-12-23T23:00,194.5,72,2026-12-26T23:00,159.4,144.9,186.1,ok
 2026-12-23T23:00,194.5,96,2026-12-27T23:00,149.0,139.3,178.5,ok
 2026-12-23T23:00,194.5,120,2026-12-28T23:00,142.4,130.6,176.6,ok
+2026-12-24T00:45,,,,,,,"indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 500: Internal Server Error; API nova: ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in tim"
