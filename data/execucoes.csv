@@ -803,3 +803,4 @@
 2026-12-25T10:00:51,workflow_dispatch,agendado=true,run=51788904540,tentativa=1,decidir=success,completo=false,status_job=success
 2026-12-25T11:00:52,workflow_dispatch,agendado=true,run=51796214708,tentativa=1,decidir=success,completo=false,status_job=success
 2026-12-25T12:01:05,workflow_dispatch,agendado=true,run=51803590121,tentativa=1,decidir=success,completo=true,status_job=success
+2026-12-25T12:14:05,schedule,agendado=,run=51805001982,tentativa=1,decidir=success,completo=true,status_job=success
