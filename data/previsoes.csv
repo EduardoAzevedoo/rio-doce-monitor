@@ -2137,3 +2137,9 @@ The server didn't respond in time.
 2026-12-26T06:00,180.0,72,2026-12-29T06:00,153.5,142.5,174.9,ok
 2026-12-26T06:00,180.0,96,2026-12-30T06:00,149.2,133.6,170.0,ok
 2026-12-26T06:00,180.0,120,2026-12-31T06:00,147.8,132.6,169.7,ok
+2026-12-26T08:04,,,,,,,"indisponivel: ANA Valadares: sem resposta em 110 s; API nova: ErroHidroWS: HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+
+    <style type=""text/css"">
+      "
