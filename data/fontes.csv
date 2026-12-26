@@ -109,3 +109,10 @@ The server didn't respond in time.
     <style type=""text/css"">
       body {
         font-family: ""Helvetica Neue"", H"
+2026-12-26T09:02,0,7,"gv,56661000,56110005,56696000,56825000,56719998,56846200",reserva,0,,"gv,56661000,56110005,56696000,56825000,56719998,56846200",110.0,0.6,"ErroHidroWS: HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+
+    <style type=""text/css"">
+      body {
+        font-family: ""Helvetica Neue"", H"
