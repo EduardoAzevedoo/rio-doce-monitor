@@ -2444,3 +2444,4 @@ The server didn't respond in time.
 2026-12-30T05:00,137.5,72,2027-01-02T05:00,136.6,119.5,146.0,ok
 2026-12-30T05:00,137.5,96,2027-01-03T05:00,130.0,110.8,141.4,ok
 2026-12-30T05:00,137.5,120,2027-01-04T05:00,124.9,109.0,140.4,ok
+2026-12-30T06:54,,,,,,,indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: <urlopen error [Errno 101] Network is unreachable>; API nova: URLError: <urlopen error [Errno 111] Connection refused>
