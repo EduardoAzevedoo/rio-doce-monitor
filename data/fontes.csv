@@ -250,3 +250,7 @@ The server didn't respond in time.
 2026-12-30T09:00,7,7,,,,,,4.1,,
 2026-12-30T10:03,7,7,,,,,,50.0,,
 2026-12-30T11:01,7,7,,,,,,23.3,,
+2026-12-30T12:02,7,7,,comparacao,0,,,99.0,30.5,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+"
