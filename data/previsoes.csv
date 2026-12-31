@@ -2510,3 +2510,6 @@ The server didn't respond in time.
 2026-12-30T23:00,139.0,72,2027-01-02T23:00,132.4,122.1,148.9,ok
 2026-12-30T23:00,139.0,96,2027-01-03T23:00,130.1,117.8,143.5,ok
 2026-12-30T23:00,139.0,120,2027-01-04T23:00,128.0,115.6,142.5,ok
+2026-12-31T03:03,,,,,,,"indisponivel: ANA Valadares: ANA 56850000: falha após 2 tentativas: HTTP Error 404: Not Found; API nova: ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></"
