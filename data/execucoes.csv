@@ -951,3 +951,4 @@
 2026-12-30T18:02:13,workflow_dispatch,agendado=true,run=52838913301,tentativa=1,decidir=success,completo=true,status_job=success
 2026-12-30T19:00:36,workflow_dispatch,agendado=true,run=52848603325,tentativa=1,decidir=success,completo=false,status_job=success
 2026-12-30T20:00:39,workflow_dispatch,agendado=true,run=52857892313,tentativa=1,decidir=success,completo=false,status_job=success
+2026-12-30T21:00:50,schedule,agendado=,run=52866621385,tentativa=1,decidir=success,completo=true,status_job=success
