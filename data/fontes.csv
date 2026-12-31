@@ -267,3 +267,7 @@ The server didn't respond in time.
 2026-12-30T21:02,0,7,"gv,56661000,56110005,56696000,56825000,56719998,56846200",reserva,0,,"gv,56661000,56110005,56696000,56825000,56719998,56846200",46.4,0.4,URLError: <urlopen error [Errno 111] Connection refused>
 2026-12-30T22:00,7,7,,,,,,11.0,,
 2026-12-30T23:00,7,7,,,,,,8.8,,
+2026-12-31T00:01,7,7,,comparacao,0,,,6.5,33.8,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 400: {""timestamp"":""2026-12-31T03:01:33.814+00:00"",""status"":400,""error"":""Bad R"
