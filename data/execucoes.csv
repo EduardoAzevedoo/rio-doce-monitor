@@ -1002,3 +1002,4 @@
 2027-01-01T15:00:48,workflow_dispatch,agendado=true,run=53177121647,tentativa=1,decidir=success,completo=true,status_job=success
 2027-01-01T16:00:36,workflow_dispatch,agendado=true,run=53184470964,tentativa=1,decidir=success,completo=false,status_job=success
 2027-01-01T17:00:40,workflow_dispatch,agendado=true,run=53191698144,tentativa=1,decidir=success,completo=false,status_job=success
+2027-01-01T17:30:14,schedule,agendado=,run=53195267647,tentativa=1,decidir=success,completo=false,status_job=success
