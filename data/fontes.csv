@@ -322,3 +322,8 @@ The server didn't respond in time.
 2027-01-01T09:00,7,7,,,,,,14.1,,
 2027-01-01T10:03,7,7,,,,,,10.9,,
 2027-01-01T11:03,7,7,,,,,,52.5,,
+2027-01-01T12:02,7,7,,comparacao,0,,,11.6,63.4,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in t"
