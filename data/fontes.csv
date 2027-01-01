@@ -311,3 +311,9 @@ The server didn't respond in time.
 2027-01-01T04:01,7,7,,,,,,41.7,,
 2027-01-01T05:00,7,7,,,,,,4.0,,
 2027-01-01T06:01,7,7,,comparacao,1,,,17.1,22.3,
+2027-01-01T07:03,0,7,"gv,56661000,56110005,56696000,56825000,56719998,56846200",reserva,0,,"gv,56661000,56110005,56696000,56825000,56719998,56846200",110.0,37.7,"ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 503: <html>
+  <head>
+    <meta name=""viewport"" content=""width=device-width,"

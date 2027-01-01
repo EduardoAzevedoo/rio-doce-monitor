@@ -2601,3 +2601,9 @@ The server didn't respond in time.
 2027-01-01T05:00,139.0,72,2027-01-04T05:00,138.5,125.8,152.1,ok
 2027-01-01T05:00,139.0,96,2027-01-05T05:00,135.8,124.3,148.8,ok
 2027-01-01T05:00,139.0,120,2027-01-06T05:00,136.4,125.9,153.7,ok
+2027-01-01T07:03,,,,,,,"indisponivel: ANA Valadares: sem resposta em 110 s; API nova: ErroHidroWS: HTTP 504: <html><body><h1>504 Gateway Time-out</h1>
+The server didn't respond in time.
+</body></html>
+ | HTTP 503: <html>
+  <head>
+    <m"
