@@ -1019,3 +1019,4 @@
 2027-01-02T05:31:31,schedule,agendado=,run=53272585850,tentativa=1,decidir=success,completo=false,status_job=success
 2027-01-02T06:02:25,workflow_dispatch,agendado=true,run=53275474778,tentativa=1,decidir=success,completo=true,status_job=success
 2027-01-02T07:01:13,workflow_dispatch,agendado=true,run=53281696955,tentativa=1,decidir=success,completo=true,status_job=success
+2027-01-02T08:00:48,workflow_dispatch,agendado=true,run=53287946921,tentativa=1,decidir=success,completo=false,status_job=success
